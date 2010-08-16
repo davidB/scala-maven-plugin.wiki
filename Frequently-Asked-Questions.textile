@@ -10,9 +10,10 @@ bq. As of Scala 2.8.0 the REPL supports auto-complete features.
 
 h1. Eclipse Integration
 
-h2. Is there a wiki detailing Scala/Eclipse/Maven integration
+h2. Scala/Eclipse/Maven integration
 
-bq. Yes, it requires a Scala trac user account and is located "here":http://lampsvn.epfl.ch/trac/scala/wiki/ScalaEclipseMaven
+* "Scala's trac":http://lampsvn.epfl.ch/trac/scala/wiki/ScalaEclipseMaven
+* http://blog.spiralarm.com/richard/2009/07/using-existing-scala-maven-project-in.html
 
 h2. How to configure "mvn eclipse:eclipse" ?
 
