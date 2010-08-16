@@ -1,4 +1,0 @@
-The official documentation of the plugin is hosted at http://scala-tools.org/mvnsites/maven-scala-plugin/
-
-The wiki and the [[Frequently Asked Questions]] are here and open to contributions.
-The wiki and the [[Frequently Asked Questions]] could be used as place for the future "official" documentation.
