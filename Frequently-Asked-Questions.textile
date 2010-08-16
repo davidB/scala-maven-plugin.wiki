@@ -4,29 +4,42 @@ h1. Compilation Issue
 
 h2. Why recompile all ?
 
-bq. The maven-scala-plugin no longer (since 2.13) re-compile only the modified files, because it could cause wrong results (eg: the modified files contains Trait need to recompile type that extends the trait,...). So may developpers always did "clean compile".
-  You could re-enabled the compile only modified, by 
-  * using version 2.12 (or previous)
-  * or for latter version (2.13+) 
-      * via configuration @<recompileMode>modified-only</recompileMode>@
-      * via property @-Drecompilation-mode=modified-only@
-  (Sorry, the doc online is not the doc of the lastest release of the plugin 2.13.1)
-  You could also use some option of scalac 2.8.0+
-  <pre><code>
+The maven-scala-plugin no longer (since 2.13) re-compile only the modified files, because : 
+
+* recompiling only modified file could introduce lot of issue
+(modification of trait / implicit => recompile class who use it, a
+scala file could have several class, and some could be extracted,...)
+* lot of users always did a "clean compile" to be sure to "avoid" those issues. 
+* users of cc have potential "wrong" result
+* allow to better integration with Eclipse (yascaladt plugin use it to
+mark error in every files)
+
+You could re-enabled the compile only modified, by 
+
+* using version 2.12 (or previous)
+* or for latter version (2.13+) 
+** via configuration @<recompileMode>modified-only</recompileMode>@
+** via property @-Drecompilation-mode=modified-only@
+
+(Sorry, the doc online is not the doc of the lastest release of the plugin 2.13.1)
+
+You could also use some option of scalac 2.8.0+
+<pre><code>
     <!-- Specify recompilation detection strategy (all,changed,immediate,transitive,transitivenocp) -->
     <arg>-make:transitive</arg>
-  </code></pre>
+</code></pre>
 
+see message on mailing-list "[scala-user] Mvn recompiles everything":http://www.scala-lang.org/node/4831
 
 h1. Read-Eval-Print-Loop (aka scala:console)
 
 h2. Why does the mvn scala:console goal not compile the project?
 
-bq. The authors of the plugin felt it was much more flexible to allow a REPL to be started during the coding of a project. The REPL is mostly used for experimenting with APIs and therefore users should not need a functioning project to test out potential code paths. Users who want to make use of their latest changes should type "mvn compile scala:console" or "mvn test-compile scala:console" rather than just "mvn scala:console"
+The authors of the plugin felt it was much more flexible to allow a REPL to be started during the coding of a project. The REPL is mostly used for experimenting with APIs and therefore users should not need a functioning project to test out potential code paths. Users who want to make use of their latest changes should type "mvn compile scala:console" or "mvn test-compile scala:console" rather than just "mvn scala:console"
 
 h2. Does the REPL support auto-complete?
 
-bq. As of Scala 2.8.0 the REPL supports auto-complete features.
+As of Scala 2.8.0 the REPL supports auto-complete features.
 
 h1. Eclipse Integration
 
