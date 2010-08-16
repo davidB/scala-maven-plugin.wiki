@@ -1,3 +1,23 @@
+If you have questions/suggestions about maven+scala, then you can post to http://groups.google.com/group/maven-and-scala
+
+h1. Compilation Issue
+
+h2. Why recompile all ?
+
+bq. The maven-scala-plugin no longer (since 2.13) re-compile only the modified files, because it could cause wrong results (eg: the modified files contains Trait need to recompile type that extends the trait,...). So may developpers always did "clean compile".
+  You could re-enabled the compile only modified, by 
+  * using version 2.12 (or previous)
+  * or for latter version (2.13+) 
+      * via configuration @<recompileMode>modified-only</recompileMode>@
+      * via property @-Drecompilation-mode=modified-only@
+  (Sorry, the doc online is not the doc of the lastest release of the plugin 2.13.1)
+  You could also use some option of scalac 2.8.0+
+  <pre><code>
+    <!-- Specify recompilation detection strategy (all,changed,immediate,transitive,transitivenocp) -->
+    <arg>-make:transitive</arg>
+  </code></pre>
+
+
 h1. Read-Eval-Print-Loop (aka scala:console)
 
 h2. Why does the mvn scala:console goal not compile the project?
@@ -10,97 +30,4 @@ bq. As of Scala 2.8.0 the REPL supports auto-complete features.
 
 h1. Eclipse Integration
 
-h2. Scala/Eclipse/Maven integration
-
-* "Scala's trac":http://lampsvn.epfl.ch/trac/scala/wiki/ScalaEclipseMaven
-* http://blog.spiralarm.com/richard/2009/07/using-existing-scala-maven-project-in.html
-
-h2. How to configure "mvn eclipse:eclipse" ?
-
-bc. <project>
-...
-  <build>
-    <plugins>
-...
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-eclipse-plugin</artifactId>
-        <version>2.6</version>
-        <configuration>
-          <useProjectReferences>false</useProjectReferences>
-          <downloadSources>false</downloadSources>
-          <downloadJavadoc>false</downloadJavadoc>
-          <buildcommands>
-            <buildcommand>ch.epfl.lamp.sdt.core.scalabuilder</buildcommand>
-          </buildcommands>
-          <projectnatures>
-            <java.lang.String>ch.epfl.lamp.sdt.core.scalanature</java.lang.String>
-            <java.lang.String>org.eclipse.jdt.core.javanature</java.lang.String>
-          </projectnatures>
-          <classpathContainers>
-            <classpathContainer>org.eclipse.jdt.launching.JRE_CONTAINER</classpathContainer>
-            <classpathContainer>ch.epfl.lamp.sdt.launching.SCALA_CONTAINER</classpathContainer>
-          </classpathContainers>
-          <excludes>
-            <exclude>org.scala-lang:scala-library</exclude>
-          </excludes>
-        </configuration>
-      </plugin>
-...
-    </plugins>
-...
-  </build>
-...
-</project>
-
-h2. Why does the mvn eclipse:eclipse not add the src/main/scala directory as a source path ?
-
-bq. The maven-eclipse-plugin is not maintained/integrated with the maven-scala-plugin. If you would like to have the src/main/scala directory added as a source path in eclipse, you must configure it :
-
-* for pure scala project :
-
-bc. <project>
-...
-  <build>
-    <sourceDirectory>src/main/scala</sourceDirectory>
-    <testSourceDirectory>src/test/scala</testSourceDirectory>
-...
-  </build>
-...
-</project>
-
-* for mixed java/scala project : using the "maven-build-helper-plugin":http://mojo.codehaus.org/build-helper-maven-plugin/howto.html 's add-source goal Example:
-
-bc. <project>
-...
-  <build>
-...
-     <plugins>
-        <plugin>
-          <groupId>org.codehaus.mojo</groupId>
-          <artifactId>build-helper-maven-plugin</artifactId>
-          <executions>
-            <execution>
-              <id>add-source</id>
-              <phase>generate-sources</phase>
-              <goals>
-                <goal>add-source</goal>
-              </goals>
-              <configuration>
-                <sources>
-                  <source>src/main/scala</source>
-...
-                </sources>
-              </configuration>
-            </execution>
-          </executions>
-        </plugin>
-...
-      </plugins>
-    </build>
-...
-</project>
-
-h2. Can you synchronize eclipse configuration with the scalac plugin pom configuration?
-
-bq. Not Currently
+(see https://www.assembla.com/wiki/show/scala-ide/Using_Maven_with_the_Scala_IDE_for_Eclipse )
