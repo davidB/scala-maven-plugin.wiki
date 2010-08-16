@@ -12,12 +12,11 @@ h1. Eclipse Integration
 
 h2. Is there a wiki detailing Scala/Eclipse/Maven integration
 
-bq. Yes, it requires a Scala trac user account and is located here
+bq. Yes, it requires a Scala trac user account and is located "here":http://lampsvn.epfl.ch/trac/scala/wiki/ScalaEclipseMaven
 
 h2. How to configure "mvn eclipse:eclipse" ?
 
-bc.
-<project>
+bc. <project>
 ...
   <build>
     <plugins>
@@ -25,9 +24,9 @@ bc.
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-eclipse-plugin</artifactId>
-	<version>2.6</version>
+        <version>2.6</version>
         <configuration>
-	  <useProjectReferences>false</useProjectReferences>
+          <useProjectReferences>false</useProjectReferences>
           <downloadSources>false</downloadSources>
           <downloadJavadoc>false</downloadJavadoc>
           <buildcommands>
@@ -56,9 +55,10 @@ bc.
 h2. Why does the mvn eclipse:eclipse not add the src/main/scala directory as a source path ?
 
 bq. The maven-eclipse-plugin is not maintained/integrated with the maven-scala-plugin. If you would like to have the src/main/scala directory added as a source path in eclipse, you must configure it :
+
 * for pure scala project :
-bc.
-<project>
+
+bc. <project>
 ...
   <build>
     <sourceDirectory>src/main/scala</sourceDirectory>
@@ -68,10 +68,9 @@ bc.
 ...
 </project>
 
-* for mixed java/scala project : useing the maven-build-helper-plugin's add-source goal Example:
+* for mixed java/scala project : using the "maven-build-helper-plugin":http://mojo.codehaus.org/build-helper-maven-plugin/howto.html 's add-source goal Example:
 
-bc. 
-<project>
+bc. <project>
 ...
   <build>
 ...
@@ -102,4 +101,5 @@ bc.
 </project>
 
 h2. Can you synchronize eclipse configuration with the scalac plugin pom configuration?
+
 bq. Not Currently
