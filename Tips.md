@@ -1,24 +1,24 @@
-h1. No test
+# No test
 
 To run maven without compiling+running test from commandline :
-<pre><code>mvn .... -Dmaven.test.skip=true</code></pre>
+    mvn .... -Dmaven.test.skip=true
 
 To fully disable test without commenting them :
 edit pom.xml
-<pre><code>
-  <properties>
-    <maven.test.skip>true</maven.test.skip>
-  </properties>
-</code></pre>
+
+    <properties>
+      <maven.test.skip>true</maven.test.skip>
+    </properties>
 
 I prefer using the property instead of directly configure surfire because :
 * don't require to add a surfire section if it doesn't already exists
 * some profile (eg : integration test) are enabled only if maven.test.skip != true (include false, not-define,...)
 
-h1. Incremental compile
+# Incremental compilation
 
-since scala 2.8.0 you could use incremental compilation. It's a sample configuration
-<pre><textarea rows="30" cols="100" wrap="off">
+since scala 2.8.0 you could enable incremental compilation 
+
+
       <plugin>
         <groupId>org.scala-tools</groupId>
         <artifactId>maven-scala-plugin</artifactId>
@@ -58,4 +58,3 @@ since scala 2.8.0 you could use incremental compilation. It's a sample configura
           </jvmArgs>
         </configuration>
       </plugin>
-</textarea></pre>
