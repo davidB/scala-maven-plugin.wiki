@@ -1,0 +1,105 @@
+h1. Read-Eval-Print-Loop (aka scala:console)
+
+h2. Why does the mvn scala:console goal not compile the project?
+
+bq. The authors of the plugin felt it was much more flexible to allow a REPL to be started during the coding of a project. The REPL is mostly used for experimenting with APIs and therefore users should not need a functioning project to test out potential code paths. Users who want to make use of their latest changes should type "mvn compile scala:console" or "mvn test-compile scala:console" rather than just "mvn scala:console"
+
+h2. Does the REPL support auto-complete?
+
+bq. As of Scala 2.8.0 the REPL supports auto-complete features.
+
+h1. Eclipse Integration
+
+h2. Is there a wiki detailing Scala/Eclipse/Maven integration
+
+bq. Yes, it requires a Scala trac user account and is located here
+
+h2. How to configure "mvn eclipse:eclipse" ?
+
+bc.
+<project>
+...
+  <build>
+    <plugins>
+...
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-eclipse-plugin</artifactId>
+	<version>2.6</version>
+        <configuration>
+	  <useProjectReferences>false</useProjectReferences>
+          <downloadSources>false</downloadSources>
+          <downloadJavadoc>false</downloadJavadoc>
+          <buildcommands>
+            <buildcommand>ch.epfl.lamp.sdt.core.scalabuilder</buildcommand>
+          </buildcommands>
+          <projectnatures>
+            <java.lang.String>ch.epfl.lamp.sdt.core.scalanature</java.lang.String>
+            <java.lang.String>org.eclipse.jdt.core.javanature</java.lang.String>
+          </projectnatures>
+          <classpathContainers>
+            <classpathContainer>org.eclipse.jdt.launching.JRE_CONTAINER</classpathContainer>
+            <classpathContainer>ch.epfl.lamp.sdt.launching.SCALA_CONTAINER</classpathContainer>
+          </classpathContainers>
+          <excludes>
+            <exclude>org.scala-lang:scala-library</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+...
+    </plugins>
+...
+  </build>
+...
+</project>
+
+h2. Why does the mvn eclipse:eclipse not add the src/main/scala directory as a source path ?
+
+bq. The maven-eclipse-plugin is not maintained/integrated with the maven-scala-plugin. If you would like to have the src/main/scala directory added as a source path in eclipse, you must configure it :
+* for pure scala project :
+bc.
+<project>
+...
+  <build>
+    <sourceDirectory>src/main/scala</sourceDirectory>
+    <testSourceDirectory>src/test/scala</testSourceDirectory>
+...
+  </build>
+...
+</project>
+
+* for mixed java/scala project : useing the maven-build-helper-plugin's add-source goal Example:
+
+bc. 
+<project>
+...
+  <build>
+...
+     <plugins>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>build-helper-maven-plugin</artifactId>
+          <executions>
+            <execution>
+              <id>add-source</id>
+              <phase>generate-sources</phase>
+              <goals>
+                <goal>add-source</goal>
+              </goals>
+              <configuration>
+                <sources>
+                  <source>src/main/scala</source>
+...
+                </sources>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+...
+      </plugins>
+    </build>
+...
+</project>
+
+h2. Can you synchronize eclipse configuration with the scalac plugin pom configuration?
+bq. Not Currently
