@@ -30,4 +30,4 @@ bq. As of Scala 2.8.0 the REPL supports auto-complete features.
 
 h1. Eclipse Integration
 
-(see https://www.assembla.com/wiki/show/scala-ide/Using_Maven_with_the_Scala_IDE_for_Eclipse )
+(see "Using_Maven_with_the_Scala_IDE_for_Eclipse":https://www.assembla.com/wiki/show/scala-ide/Using_Maven_with_the_Scala_IDE_for_Eclipse )
