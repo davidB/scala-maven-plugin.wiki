@@ -1,8 +1,8 @@
 If you have questions/suggestions about maven+scala, then you can post to http://groups.google.com/group/maven-and-scala
 
-h1. Compilation Issue
+# Compilation Issue
 
-h2. Why recompile all ?
+## Why recompile all ?
 
 The maven-scala-plugin no longer (since 2.13) re-compile only the modified files, because : 
 
@@ -18,38 +18,37 @@ You could re-enabled the compile only modified, by
 
 * using version 2.12 (or previous)
 * or for latter version (2.13+) 
-** via configuration @<recompileMode>modified-only</recompileMode>@
-** via property @-Drecompilation-mode=modified-only@
+  * via configuration `<recompileMode>modified-only</recompileMode>`
+  * via property `-Drecompilation-mode=modified-only`
 
 (Sorry, the doc online is not the doc of the lastest release of the plugin 2.13.1)
 
 You could also use some option of scalac 2.8.0+
-<pre><code>
+
     <!-- Specify recompilation detection strategy (all,changed,immediate,transitive,transitivenocp) -->
     <arg>-make:transitive</arg>
-</code></pre>
 
-see message on mailing-list "[scala-user] Mvn recompiles everything":http://www.scala-lang.org/node/4831
 
-h2. How-to execute test for scalac'splugin
+see message on mailing-list [scala-user: Mvn recompiles everything](http://www.scala-lang.org/node/4831)
+
+## How-to execute test for scalac'splugin
 Add into the configuration node of surefire :
 
-<pre><code>
-  <argLine>-Xbootclasspath/p:${settings.localRepository}/org/scala-lang/scala-library/${scala.version}/scala-library-${scala.version}.jar</argLine>
-</code></pre>
+    <argLine>-Xbootclasspath/p:${settings.localRepository}/org/scala-lang/scala-library/${scala.version}/scala-library-${scala.version}.jar</argLine>
 
-[[discussion|http://scala-programming-language.1934581.n4.nabble.com/caling-scala-tools-nsc-Main-from-a-TestCase-throws-scala-tools-nsc-missingRequirementError-object-sc-tp3036812p3040699.html]]
 
-h1. Read-Eval-Print-Loop (aka scala:console)
+[discussion](http://scala-programming-language.1934581.n4.nabble.com/caling-scala-tools-nsc-Main-from-a-TestCase-throws-scala-tools-nsc-missingRequirementError-object-sc-tp3036812p3040699.html)
 
-h2. Why does the mvn scala:console goal not compile the project?
+# Read-Eval-Print-Loop (aka scala:console)
+
+## Why does the mvn scala:console goal not compile the project?
 
 The authors of the plugin felt it was much more flexible to allow a REPL to be started during the coding of a project. The REPL is mostly used for experimenting with APIs and therefore users should not need a functioning project to test out potential code paths. Users who want to make use of their latest changes should type "mvn compile scala:console" or "mvn test-compile scala:console" rather than just "mvn scala:console"
 
-h2. Does the REPL support auto-complete?
+## Does the REPL support auto-complete?
 
 As of Scala 2.8.0 the REPL supports auto-complete features.
 
-h1. Eclipse Integration
+# Eclipse Integration
 
-(see "Using_Maven_with_the_Scala_IDE_for_Eclipse":https://www.assembla.com/wiki/show/scala-ide/Using_Maven_with_the_Scala_IDE_for_Eclipse )
+(see [Using_Maven_with_the_Scala_IDE_for_Eclipse](https://www.assembla.com/wiki/show/scala-ide/Using_Maven_with_the_Scala_IDE_for_Eclipse) )
