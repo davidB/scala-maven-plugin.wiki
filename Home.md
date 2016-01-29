@@ -2,4 +2,4 @@ The official documentation of the plugin is hosted on [github page](http://david
 
 The wiki and the [[Frequently Asked Questions]] / [[Tips]] could be used as place for the future "official" documentation.
 
-The wiki is open to contributions..
+The wiki is open to contributions.
